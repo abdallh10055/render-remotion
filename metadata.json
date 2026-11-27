@@ -1,0 +1,6 @@
+{
+  "name": "تصميم أمان الشبكات - Remotion Studio",
+  "description": "استوديو إنتاج فيديو تعليمي تفاعلي بتقنية Remotion لمزامنة أسئلة تقييمات الوزارة مع الشرح الصوتي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

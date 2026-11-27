@@ -1,0 +1,12 @@
+{
+  "id": "NetworkSecurityAssessment",
+  "slug": "network-security-example",
+  "title": "تصميم أمان الشبكات — حل تقييمات الوزارة كاملة",
+  "description": "فيديو تعليمي طويل (25 دقيقة) يزامن الشرح الصوتي مع 40 سؤالاً أصلياً مقصوصاً من PDF تقييمات الوزارة.",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 45000,
+  "audioPath": "assets/aistudio/output_e9d5e10e.mp3",
+  "category": "الأمن السيبراني • الصف الثاني الثانوي"
+}

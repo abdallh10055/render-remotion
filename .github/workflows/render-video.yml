@@ -1,0 +1,110 @@
+name: Render Remotion Video via GitHub Actions
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Composition ID or slug in src/videos/ (e.g. NetworkSecurityAssessment)"
+        required: true
+        default: "NetworkSecurityAssessment"
+        type: string
+      crf:
+        description: "H.264 quality (18=high, 20=balanced YouTube, 23=fast/smaller)"
+        required: false
+        default: "20"
+        type: string
+      image_format:
+        description: "Intermediate frame format (jpeg is 2-3x faster than png)"
+        required: false
+        default: "jpeg"
+        type: choice
+        options:
+          - jpeg
+          - png
+  push:
+    paths:
+      - "src/videos/**"
+      - "public/videos/**"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve target Video Composition ID
+        id: target
+        shell: bash
+        run: |
+          if [ -n "${{ github.event.inputs.video_id }}" ]; then
+            RAW="${{ github.event.inputs.video_id }}"
+          else
+            CHANGED_MANIFEST=$(git diff --name-only HEAD~1 HEAD -- 'src/videos/*/video.manifest.json' | head -n 1 || true)
+            if [ -n "$CHANGED_MANIFEST" ]; then
+              RAW=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$CHANGED_MANIFEST','utf8')).id)")
+            else
+              RAW="NetworkSecurityAssessment"
+            fi
+          fi
+          COMP_ID=$(node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const dir = 'src/videos';
+            const raw = process.argv[1];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (!entry.isDirectory()) continue;
+              const mPath = path.join(dir, entry.name, 'video.manifest.json');
+              if (!fs.existsSync(mPath)) continue;
+              const m = JSON.parse(fs.readFileSync(mPath, 'utf8'));
+              if (m.id === raw || m.slug === raw) {
+                console.log(m.id);
+                process.exit(0);
+              }
+            }
+            console.log(raw);
+          " "$RAW")
+          echo "video_id=$COMP_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Validate Video Package Contract
+        run: node scripts/validate_video_package.mjs "${{ steps.target.outputs.video_id }}"
+
+      - name: Cache Remotion Headless Browser
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Ensure Remotion Headless Shell
+        run: npx remotion browser ensure
+
+      - name: Render 1080p MP4 Video (Fast Mode)
+        run: |
+          mkdir -p out
+          npx remotion render src/remotion/index.ts "${{ steps.target.outputs.video_id }}" "out/${{ steps.target.outputs.video_id }}.mp4" \
+            --image-format="${{ github.event.inputs.image_format || 'jpeg' }}" \
+            --jpeg-quality=90 \
+            --codec=h264 \
+            --crf="${{ github.event.inputs.crf || '20' }}" \
+            --pixel-format=yuv420p \
+            --concurrency=100%
+
+      - name: Upload Rendered MP4 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-${{ steps.target.outputs.video_id }}
+          path: out/${{ steps.target.outputs.video_id }}.mp4
+          retention-days: 14

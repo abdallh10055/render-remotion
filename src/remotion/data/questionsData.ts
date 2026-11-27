@@ -1,0 +1,683 @@
+export const VIDEO_FPS = 30;
+export const VIDEO_WIDTH = 1920;
+export const VIDEO_HEIGHT = 1080;
+
+// Exact duration of public/assets/aistudio/output_e9d5e10e.mp3 (1499.585s)
+export const TOTAL_DURATION_SECONDS = 1500;
+export const TOTAL_DURATION_FRAMES = TOTAL_DURATION_SECONDS * VIDEO_FPS; // 45,000 frames
+
+// Audio path inside public/ (served by both Vite & Remotion staticFile)
+export const AUDIO_FILE_PATH = 'assets/aistudio/output_e9d5e10e.mp3';
+
+export type QuestionKind = 'essay' | 'mcq';
+
+export interface QuestionSegment {
+  id: string;
+  index: number;
+  sectionId: string;
+  sectionLabel: string;
+  subLabel: string;
+  questionLabel: string;
+  kind: QuestionKind;
+  imagePath: string;
+  startSec: number;
+  revealSec: number;
+  endSec: number;
+  correctChoice?: 'أ' | 'ب' | 'ج' | 'د';
+  answerSummary: string;
+}
+
+export const secToFrame = (sec: number): number => Math.round(sec * VIDEO_FPS);
+
+export const INTRO_SEGMENT = {
+  startSec: 0,
+  endSec: 18,
+  unitTitle: 'الوحدة الثانية: الأمن السيبراني',
+  lessonTitle: 'الدرس الثاني: تصميم أمان الشبكات',
+  subtitle: 'حل وشرح جميع المهام الأدائية والواجبات المنزلية والتقييمات الأسبوعية',
+};
+
+export const OUTRO_SEGMENT = {
+  startSec: 1486, // 24:46
+  endSec: TOTAL_DURATION_SECONDS,
+  title: 'تم بحمد الله الانتهاء من حل جميع تقييمات الدرس الثاني',
+  subtitle: 'تصميم أمان الشبكات — الصف الثاني الثانوي',
+};
+
+export const QUESTIONS_DATA: QuestionSegment[] = [
+  // =========================================================
+  // الفترة الأولى — أولاً: المهام الأدائية (الأسئلة المقالية)
+  // =========================================================
+  {
+    id: 'q01',
+    index: 1,
+    sectionId: 'p1-tasks',
+    sectionLabel: 'الفترة الأولى • المهام الأدائية',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الأول',
+    kind: 'essay',
+    imagePath: 'questions/q01.png',
+    startSec: 18,
+    revealSec: 43,
+    endSec: 60,
+    answerSummary:
+      'استخدام طبقات متعددة من الضوابط الأمنية لحماية الشبكة؛ وإذا فشلت أو اختُرقت إحدى الطبقات تقلل الطبقات الأخرى الخطر وتستمر في حماية الشبكة.',
+  },
+  {
+    id: 'q02',
+    index: 2,
+    sectionId: 'p1-tasks',
+    sectionLabel: 'الفترة الأولى • المهام الأدائية',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثاني',
+    kind: 'essay',
+    imagePath: 'questions/q02.png',
+    startSec: 60,
+    revealSec: 94,
+    endSec: 115,
+    answerSummary:
+      'مراقبة حركة مرور الشبكة والسماح بها أو منعها بناءً على قواعد أمنية محددة؛ مثل منع الاتصال غير المصرح به عند مدخل الشبكة وحماية قواعد البيانات الداخلية.',
+  },
+
+  // =========================================================
+  // الفترة الأولى — المهام الأدائية (الأسئلة الموضوعية)
+  // =========================================================
+  {
+    id: 'q03',
+    index: 3,
+    sectionId: 'p1-tasks',
+    sectionLabel: 'الفترة الأولى • المهام الأدائية',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الأول',
+    kind: 'mcq',
+    imagePath: 'questions/q03.png',
+    startSec: 115,
+    revealSec: 161,
+    endSec: 171,
+    correctChoice: 'ب',
+    answerSummary:
+      'استخدام طبقات متعددة من الضوابط الأمنية بحيث تقلل الطبقات الأخرى الخطر إذا فشلت إحدى الطبقات.',
+  },
+  {
+    id: 'q04',
+    index: 4,
+    sectionId: 'p1-tasks',
+    sectionLabel: 'الفترة الأولى • المهام الأدائية',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثاني',
+    kind: 'mcq',
+    imagePath: 'questions/q04.png',
+    startSec: 171,
+    revealSec: 202,
+    endSec: 205,
+    correctChoice: 'ج',
+    answerSummary: 'جدار الحماية (Firewall).',
+  },
+
+  // =========================================================
+  // الفترة الأولى — ثانياً: الواجبات المنزلية
+  // =========================================================
+  {
+    id: 'q05',
+    index: 5,
+    sectionId: 'p1-hw',
+    sectionLabel: 'الفترة الأولى • الواجبات المنزلية',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الأول',
+    kind: 'essay',
+    imagePath: 'questions/q05.png',
+    startSec: 205,
+    revealSec: 229,
+    endSec: 259,
+    answerSummary:
+      'اتصال أو شبكة منطقية خاصة تُنشأ عبر شبكة عامة كالإنترنت باستخدام التشفير وتقنيات النفق. أهم استخداماتها: العمل عن بُعد بأمان، وربط الفروع وحماية البيانات على شبكات Wi-Fi العامة.',
+  },
+  {
+    id: 'q06',
+    index: 6,
+    sectionId: 'p1-hw',
+    sectionLabel: 'الفترة الأولى • الواجبات المنزلية',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثاني',
+    kind: 'essay',
+    imagePath: 'questions/q06.png',
+    startSec: 259,
+    revealSec: 280,
+    endSec: 298,
+    answerSummary:
+      'لأن DMZ تفصل الخوادم المعرضة للشبكة الخارجية عن الشبكة الداخلية للمؤسسة؛ فإذا اختُرق خادم الويب العام يقل أثر الهجوم وتظل قواعد البيانات الداخلية محمية.',
+  },
+  {
+    id: 'q07',
+    index: 7,
+    sectionId: 'p1-hw',
+    sectionLabel: 'الفترة الأولى • الواجبات المنزلية',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الأول',
+    kind: 'mcq',
+    imagePath: 'questions/q07.png',
+    startSec: 298,
+    revealSec: 324,
+    endSec: 329,
+    correctChoice: 'ب',
+    answerSummary: 'الشبكة الافتراضية الخاصة (VPN).',
+  },
+  {
+    id: 'q08',
+    index: 8,
+    sectionId: 'p1-hw',
+    sectionLabel: 'الفترة الأولى • الواجبات المنزلية',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثاني',
+    kind: 'mcq',
+    imagePath: 'questions/q08.png',
+    startSec: 329,
+    revealSec: 366,
+    endSec: 375,
+    correctChoice: 'أ',
+    answerSummary: 'الاتصال بأمان بشبكة المؤسسة من المنزل أو أثناء التنقل والعمل عن بعد.',
+  },
+
+  // =========================================================
+  // الفترة الثانية — أولاً: المهام الأدائية
+  // =========================================================
+  {
+    id: 'q09',
+    index: 9,
+    sectionId: 'p2-tasks',
+    sectionLabel: 'الفترة الثانية • المهام الأدائية',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الأول',
+    kind: 'essay',
+    imagePath: 'questions/q09.png',
+    startSec: 375,
+    revealSec: 400,
+    endSec: 426,
+    answerSummary:
+      'منطقة توضع فيها الخوادم المعرضة للشبكة الخارجية بشكل منفصل عن الشبكة الداخلية؛ وتحمي البنية التحتية بعزل الخوادم المواجهة للجمهور ومنع المهاجم من الانتقال للداخل.',
+  },
+  {
+    id: 'q10',
+    index: 10,
+    sectionId: 'p2-tasks',
+    sectionLabel: 'الفترة الثانية • المهام الأدائية',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثاني',
+    kind: 'essay',
+    imagePath: 'questions/q10.png',
+    startSec: 426,
+    revealSec: 447,
+    endSec: 473,
+    answerSummary:
+      'الأمان التقليدي يمنح الثقة التلقائية لكل مستخدم أو جهاز داخل الشبكة، بينما نهج انعدام الثقة (Zero Trust) لا يثق تلقائياً بأي جهاز ويفحص الهوية والصلاحيات والسياق في كل وصول.',
+  },
+  {
+    id: 'q11',
+    index: 11,
+    sectionId: 'p2-tasks',
+    sectionLabel: 'الفترة الثانية • المهام الأدائية',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الأول',
+    kind: 'mcq',
+    imagePath: 'questions/q11.png',
+    startSec: 473,
+    revealSec: 510,
+    endSec: 519,
+    correctChoice: 'ب',
+    answerSummary:
+      'منطقة توضع فيها الخوادم المعرضة للشبكة الخارجية بشكل منفصل عن الشبكة الداخلية للمؤسسة.',
+  },
+  {
+    id: 'q12',
+    index: 12,
+    sectionId: 'p2-tasks',
+    sectionLabel: 'الفترة الثانية • المهام الأدائية',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثاني',
+    kind: 'mcq',
+    imagePath: 'questions/q12.png',
+    startSec: 519,
+    revealSec: 556,
+    endSec: 568,
+    correctChoice: 'ب',
+    answerSummary:
+      'عدم منح الثقة تلقائياً لمستخدم أو جهاز لمجرد وجوده داخل الشبكة أو ملكيته للمؤسسة وفحص الهوية والسياق.',
+  },
+
+  // =========================================================
+  // الفترة الثانية — ثانياً: أداءات منزلية
+  // =========================================================
+  {
+    id: 'q13',
+    index: 13,
+    sectionId: 'p2-hw',
+    sectionLabel: 'الفترة الثانية • أداءات منزلية',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الأول',
+    kind: 'essay',
+    imagePath: 'questions/q13.png',
+    startSec: 568,
+    revealSec: 593,
+    endSec: 618,
+    answerSummary:
+      'انطمست الحدود التقليدية التي كانت تفترض أن داخل الشبكة آمن تماماً وخارجها غير آمن، وتراجعت فاعلية المحيط الأمني لأن الموظفين والبيانات السحابية يتصلون من خارج مقر المؤسسة.',
+  },
+  {
+    id: 'q14',
+    index: 14,
+    sectionId: 'p2-hw',
+    sectionLabel: 'الفترة الثانية • أداءات منزلية',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثاني',
+    kind: 'essay',
+    imagePath: 'questions/q14.png',
+    startSec: 618,
+    revealSec: 634,
+    endSec: 664,
+    answerSummary:
+      '١- مدخل الشبكة: جدار الحماية (Firewall) • ٢- مسار الاتصال: الشبكة الافتراضية الخاصة (VPN) • ٣- وضع الخوادم: المنطقة المعزولة (DMZ) • ٤- الأجهزة الطرفية: مكافحة الفيروسات وتحديث النظام.',
+  },
+  {
+    id: 'q15',
+    index: 15,
+    sectionId: 'p2-hw',
+    sectionLabel: 'الفترة الثانية • أداءات منزلية',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الأول',
+    kind: 'mcq',
+    imagePath: 'questions/q15.png',
+    startSec: 664,
+    revealSec: 686,
+    endSec: 689,
+    correctChoice: 'ب',
+    answerSummary: 'المحيط الأمني.',
+  },
+  {
+    id: 'q16',
+    index: 16,
+    sectionId: 'p2-hw',
+    sectionLabel: 'الفترة الثانية • أداءات منزلية',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثاني',
+    kind: 'mcq',
+    imagePath: 'questions/q16.png',
+    startSec: 689,
+    revealSec: 714,
+    endSec: 717,
+    correctChoice: 'د',
+    answerSummary: 'الأجهزة الطرفية.',
+  },
+
+  // =========================================================
+  // التقييمات الأسبوعية — النموذج (A)
+  // =========================================================
+  {
+    id: 'q17',
+    index: 17,
+    sectionId: 'model-a',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (A)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الأول',
+    kind: 'essay',
+    imagePath: 'questions/q17.png',
+    startSec: 717,
+    revealSec: 740,
+    endSec: 762,
+    answerSummary:
+      'تطبيق طبقات متعددة ومختلفة من الضوابط الأمنية؛ فعند فشل أو اختراق أحد الدفاعات تتصدى الطبقات الأخرى للهجوم وتقلل الخطر وتمنع الوصول المباشر للموارد الحساسة.',
+  },
+  {
+    id: 'q18',
+    index: 18,
+    sectionId: 'model-a',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (A)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثاني',
+    kind: 'essay',
+    imagePath: 'questions/q18.png',
+    startSec: 762,
+    revealSec: 771,
+    endSec: 797,
+    answerSummary:
+      'فحص ومراقبة حركة مرور البيانات الداخلة والخارجة والسماح بها أو منعها وفق قواعد أمنية محددة؛ مثل منع الاتصالات غير المصرح بها من الوصول لقواعد البيانات الداخلية.',
+  },
+  {
+    id: 'q19',
+    index: 19,
+    sectionId: 'model-a',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (A)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثالث',
+    kind: 'essay',
+    imagePath: 'questions/q19.png',
+    startSec: 797,
+    revealSec: 814,
+    endSec: 838,
+    answerSummary:
+      'شبكة منطقية خاصة تُنشأ عبر شبكة عامة كالإنترنت؛ وتحمي البيانات على شبكات Wi-Fi العامة باستخدام التشفير وتقنيات النفق فتمنع المتنصت من قراءة محتواها.',
+  },
+  {
+    id: 'q20',
+    index: 20,
+    sectionId: 'model-a',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (A)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الرابع',
+    kind: 'essay',
+    imagePath: 'questions/q20.png',
+    startSec: 838,
+    revealSec: 849,
+    endSec: 889,
+    answerSummary:
+      'الأمان التقليدي يفترض أمان الشبكة الداخلية ويمنح ثقة تلقائية، أما Zero Trust فيتحقق من الهوية والصلاحيات والسياق لكل وصول؛ والتصاميم التقليدية لم تعد كافية بسبب السحابة والعمل عن بُعد.',
+  },
+  {
+    id: 'q21',
+    index: 21,
+    sectionId: 'model-a',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (A)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الأول',
+    kind: 'mcq',
+    imagePath: 'questions/q21.png',
+    startSec: 889,
+    revealSec: 910,
+    endSec: 914,
+    correctChoice: 'أ',
+    answerSummary: 'جدار الحماية.',
+  },
+  {
+    id: 'q22',
+    index: 22,
+    sectionId: 'model-a',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (A)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثاني',
+    kind: 'mcq',
+    imagePath: 'questions/q22.png',
+    startSec: 914,
+    revealSec: 931,
+    endSec: 936,
+    correctChoice: 'ب',
+    answerSummary: 'المنطقة المعزولة (DMZ).',
+  },
+  {
+    id: 'q23',
+    index: 23,
+    sectionId: 'model-a',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (A)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثالث',
+    kind: 'mcq',
+    imagePath: 'questions/q23.png',
+    startSec: 936,
+    revealSec: 955,
+    endSec: 964,
+    correctChoice: 'ج',
+    answerSummary: 'نهج انعدام الثقة (Zero Trust).',
+  },
+  {
+    id: 'q24',
+    index: 24,
+    sectionId: 'model-a',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (A)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الرابع',
+    kind: 'mcq',
+    imagePath: 'questions/q24.png',
+    startSec: 964,
+    revealSec: 992,
+    endSec: 999,
+    correctChoice: 'أ',
+    answerSummary:
+      'تشفير الاتصال وحماية البيانات عبر شبكات غير موثوقة أو العمل عن بعد.',
+  },
+
+  // =========================================================
+  // التقييمات الأسبوعية — النموذج (B)
+  // =========================================================
+  {
+    id: 'q25',
+    index: 25,
+    sectionId: 'model-b',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (B)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الأول',
+    kind: 'essay',
+    imagePath: 'questions/q25.png',
+    startSec: 999,
+    revealSec: 1013,
+    endSec: 1033,
+    answerSummary:
+      'تفصل DMZ الخوادم المعرضة للخارج عن الشبكة الداخلية؛ فعند اختراق خادم الويب العام يظل المخترق محصوراً داخلها ولا يصل لقواعد البيانات الحساسة.',
+  },
+  {
+    id: 'q26',
+    index: 26,
+    sectionId: 'model-b',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (B)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثاني',
+    kind: 'essay',
+    imagePath: 'questions/q26.png',
+    startSec: 1033,
+    revealSec: 1043,
+    endSec: 1078,
+    answerSummary:
+      '١- مدخل الشبكة (جدار الحماية) • ٢- مسار الاتصال (VPN للتشفير) • ٣- وضع الخوادم (DMZ للفصل) • ٤- الأجهزة الطرفية (مكافحة الفيروسات وتحديث النظام).',
+  },
+  {
+    id: 'q27',
+    index: 27,
+    sectionId: 'model-b',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (B)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثالث',
+    kind: 'essay',
+    imagePath: 'questions/q27.png',
+    startSec: 1078,
+    revealSec: 1090,
+    endSec: 1111,
+    answerSummary:
+      'لا يمنح الثقة تلقائياً لأي جهاز أو مستخدم، بل يفحص ويتحقق من الهوية والصلاحيات المحددة وسياق عملية الوصول في كل مرة يُطلب فيها الوصول لموارد المؤسسة.',
+  },
+  {
+    id: 'q28',
+    index: 28,
+    sectionId: 'model-b',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (B)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الرابع',
+    kind: 'essay',
+    imagePath: 'questions/q28.png',
+    startSec: 1111,
+    revealSec: 1122,
+    endSec: 1144,
+    answerSummary:
+      'لأن الحوسبة السحابية والعمل عن بُعد طمسا الحدود التقليدية للمحيط الأمني، وأصبح الموظفون يتصلون بالبيانات السحابية والموارد من خارج مقر الشركة.',
+  },
+  {
+    id: 'q29',
+    index: 29,
+    sectionId: 'model-b',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (B)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الأول',
+    kind: 'mcq',
+    imagePath: 'questions/q29.png',
+    startSec: 1144,
+    revealSec: 1165,
+    endSec: 1170,
+    correctChoice: 'ب',
+    answerSummary: 'الشبكة الافتراضية الخاصة (VPN).',
+  },
+  {
+    id: 'q30',
+    index: 30,
+    sectionId: 'model-b',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (B)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثاني',
+    kind: 'mcq',
+    imagePath: 'questions/q30.png',
+    startSec: 1170,
+    revealSec: 1187,
+    endSec: 1191,
+    correctChoice: 'د',
+    answerSummary: 'الأجهزة الطرفية.',
+  },
+  {
+    id: 'q31',
+    index: 31,
+    sectionId: 'model-b',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (B)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثالث',
+    kind: 'mcq',
+    imagePath: 'questions/q31.png',
+    startSec: 1191,
+    revealSec: 1208,
+    endSec: 1211,
+    correctChoice: 'أ',
+    answerSummary: 'المحيط الأمني.',
+  },
+  {
+    id: 'q32',
+    index: 32,
+    sectionId: 'model-b',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (B)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الرابع',
+    kind: 'mcq',
+    imagePath: 'questions/q32.png',
+    startSec: 1211,
+    revealSec: 1230,
+    endSec: 1235,
+    correctChoice: 'أ',
+    answerSummary: 'جدار الحماية (Firewall).',
+  },
+
+  // =========================================================
+  // التقييمات الأسبوعية — النموذج (C)
+  // =========================================================
+  {
+    id: 'q33',
+    index: 33,
+    sectionId: 'model-c',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (C)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الأول',
+    kind: 'essay',
+    imagePath: 'questions/q33.png',
+    startSec: 1235,
+    revealSec: 1251,
+    endSec: 1267,
+    answerSummary:
+      'تُنشئ اتصالاً خاصاً مشفراً عبر الشبكات العامة غير الموثوقة، وتحمي محتوى الاتصال من التنصت عبر التشفير وتقنيات النفق أثناء نقل البيانات.',
+  },
+  {
+    id: 'q34',
+    index: 34,
+    sectionId: 'model-c',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (C)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثاني',
+    kind: 'essay',
+    imagePath: 'questions/q34.png',
+    startSec: 1267,
+    revealSec: 1282,
+    endSec: 1317,
+    answerSummary:
+      'تتكامل كطبقات متتالية: جدار الحماية يؤمّن مدخل الشبكة، وVPN يشفر مسار الاتصال، وDMZ تفصل الخوادم الخارجية، وضوابط الأجهزة الطرفية تحمي الأجهزة نفسها.',
+  },
+  {
+    id: 'q35',
+    index: 35,
+    sectionId: 'model-c',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (C)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الثالث',
+    kind: 'essay',
+    imagePath: 'questions/q35.png',
+    startSec: 1317,
+    revealSec: 1329,
+    endSec: 1351,
+    answerSummary:
+      'على عكس الأمان التقليدي الذي يثق بالداخل تلقائياً، لا يمنح Zero Trust أي ثقة تلقائية، ويفحص الهوية والصلاحيات والسياق للتحقق من كل عملية وصول.',
+  },
+  {
+    id: 'q36',
+    index: 36,
+    sectionId: 'model-c',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (C)',
+    subLabel: 'الأسئلة المقالية',
+    questionLabel: 'السؤال الرابع',
+    kind: 'essay',
+    imagePath: 'questions/q36.png',
+    startSec: 1351,
+    revealSec: 1363,
+    endSec: 1385,
+    answerSummary:
+      'لأن خادمي البريد والويب معرضان للاتصال الخارجي؛ ووضعهما في DMZ يفصلهما عن الشبكة الداخلية فيحافظ على عزل وحماية قواعد البيانات الحساسة عند أي هجوم.',
+  },
+  {
+    id: 'q37',
+    index: 37,
+    sectionId: 'model-c',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (C)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الأول',
+    kind: 'mcq',
+    imagePath: 'questions/q37.png',
+    startSec: 1385,
+    revealSec: 1404,
+    endSec: 1408,
+    correctChoice: 'ب',
+    answerSummary: 'المنطقة المعزولة (DMZ).',
+  },
+  {
+    id: 'q38',
+    index: 38,
+    sectionId: 'model-c',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (C)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثاني',
+    kind: 'mcq',
+    imagePath: 'questions/q38.png',
+    startSec: 1408,
+    revealSec: 1426,
+    endSec: 1430,
+    correctChoice: 'ب',
+    answerSummary: 'نهج انعدام الثقة (Zero Trust).',
+  },
+  {
+    id: 'q39',
+    index: 39,
+    sectionId: 'model-c',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (C)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الثالث',
+    kind: 'mcq',
+    imagePath: 'questions/q39.png',
+    startSec: 1430,
+    revealSec: 1454,
+    endSec: 1460,
+    correctChoice: 'ب',
+    answerSummary: 'منع الاتصال غير المصرح به باستخدام جدار الحماية.',
+  },
+  {
+    id: 'q40',
+    index: 40,
+    sectionId: 'model-c',
+    sectionLabel: 'التقييمات الأسبوعية • النموذج (C)',
+    subLabel: 'الأسئلة الموضوعية (اختيار من متعدد)',
+    questionLabel: 'السؤال الرابع',
+    kind: 'mcq',
+    imagePath: 'questions/q40.png',
+    startSec: 1460,
+    revealSec: 1481,
+    endSec: 1486,
+    correctChoice: 'أ',
+    answerSummary: 'الشبكة الافتراضية الخاصة (VPN).',
+  },
+];
